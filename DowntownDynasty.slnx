@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DowntownDynasty.vcxproj" Id="807a27fc-f85d-401b-8db3-06e22f093c11" />
+</Solution>

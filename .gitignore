@@ -66,3 +66,18 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Visual Studio
+.vs/
+*.user
+/x64/
+/DowntownDynasty/
+vcpkg_installed/
+
+# Written by the game as it runs
+CurrentGame.txt
+*Session*.txt
+Sound.txt
+
+# Claude Code's personal settings
+.claude/settings.local.json
