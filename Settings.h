@@ -3,6 +3,7 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 
 class Board;
@@ -86,6 +87,8 @@ public:
 	virtual const char* Id() const = 0;
 	// Shown to players.
 	virtual const char* Name() const = 0;
+	// What it does, in a line, for --help.
+	virtual const char* Summary() const = 0;
 	// Settings (by id) this one can't be played with. Either side naming the other is enough.
 	virtual std::vector<std::string> Conflicts() const { return {}; }
 	// Settings (by id) that have to be on for this one to work. They must come earlier in the registry.
@@ -119,6 +122,8 @@ public:
 	// Every setting there is, in registry order.
 	static std::vector<std::string> KnownIds();
 	static bool Known(const std::string& id);
+	// Every setting's id and summary, in registry order.
+	static std::vector<std::pair<std::string, std::string>> Summaries();
 
 	// Switches on the settings asked for (by id), in registry order, leaving off any that conflict with one
 	// already on (see above). Logs what's on and what was left off. Call once, before the game starts.

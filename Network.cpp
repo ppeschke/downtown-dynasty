@@ -7,7 +7,6 @@
 
 #pragma comment(lib, "WS2_32.lib")
 
-#define DD_PORT				0x4000
 #define RECV_CHUNK_SIZE		0x8000		// 32 KiB per WSARecv
 #define MAX_MESSAGE_SIZE	0x100000	// 1 MiB; anything bigger is treated as a corrupt stream
 #define MAX_TRANSIENT		100

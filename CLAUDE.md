@@ -28,12 +28,13 @@ There is no test suite and no linter configured.
 ## Running
 
 ```powershell
-.\x64\Debug\DowntownDynasty.exe --server --client --players=2 --auto-players 1
+.\x64\Debug\DowntownDynasty.exe --server --client --seats=2 --auto-players 1
 ```
 
 Arguments are parsed by hand in `main.cpp`:
+- `--help` / `-h`: prints every option and house rule and exits (`PrintHelp`; update it with any new option). A setting's line comes from its `Setting::Summary`.
 - `--server` and `--client`. With neither, it runs as a client. With both and no `--ip`, the client connects to `127.0.0.1`.
-- `--players N` / `--players=N`: 0 or more than `MAX_PLAYERS` (8) means 8.
+- `--seats N` / `--seats=N`: seats in the game, AI players included. Default 8; 0 or more than `MAX_PLAYERS` (8) means 8.
 - `--auto-players N`: AI players. They fill the *last* N slots of the players array.
 - `--ip A.B.C.D` / `--ip=A.B.C.D`: the server address for the client. A client without one (or with one that isn't an IP address) asks for it in the window.
 - `--settings a b` / `--settings a,b` / `--settings=a,b`: the game settings the server plays with, by id, separated by spaces or commas (every word up to the next `--` option) (`per-diem`, `no-doubles`, `random-turns`, `land-shuffle`, `rough-streets`, `communism`, `extra-gos`, `no-chance`, `no-community-chest`, `warden`, `pioneer`, `compelled-purchase`, `no-monopoly`, `tradeskys`, `no-auction`, `no-mortgage`, `crazy-cards`, `forced-upgrade`, `free-parking-money`, `inheritance`, `no-jail-collection`, `lucky-break`). An unknown id is an argument error that lists the known ones.

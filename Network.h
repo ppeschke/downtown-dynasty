@@ -6,6 +6,8 @@
 #include <vector>
 #include "NetworkMessage.h"
 #include "common.h"
+
+#define DD_PORT 0x4000	// the TCP port the server listens on
 using namespace std;
 
 enum NetworkType {nSERVER, nCLIENT};

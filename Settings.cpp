@@ -36,6 +36,7 @@ namespace
 	public:
 		const char* Id() const override { return "per-diem"; }
 		const char* Name() const override { return "Per Diem"; }
+		const char* Summary() const override { return "Every roll pays you its total, from the bank."; }
 		void OnDiceRoll(Server& server, uint8_t seat, uint8_t die1, uint8_t die2) override
 		{
 			Player* p = server.players[seat];
@@ -52,6 +53,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-doubles"; }
 		const char* Name() const override { return "No Doubles"; }
+		const char* Summary() const override { return "Doubles are just a roll. In jail, you pay the fine on your next turn."; }
 		std::vector<RuleSlot> Claims() const override { return { rsDOUBLES, rsJAIL_ROLLS }; }
 		void Install(Rules& rules) const override
 		{
@@ -66,6 +68,7 @@ namespace
 	public:
 		const char* Id() const override { return "random-turns"; }
 		const char* Name() const override { return "Random Turns"; }
+		const char* Summary() const override { return "Who plays next is drawn at random."; }
 		std::vector<RuleSlot> Claims() const override { return { rsNEXT_TURN }; }
 		void Install(Rules& rules) const override
 		{
@@ -102,6 +105,7 @@ namespace
 	public:
 		const char* Id() const override { return "land-shuffle"; }
 		const char* Name() const override { return "Land Shuffle"; }
+		const char* Summary() const override { return "The properties are dealt out at random over the board."; }
 		std::vector<RuleSlot> Claims() const override { return { rsPROPERTY_ORDER }; }
 		void OnBoardSetup(Board& board) override { board.ShuffleProperties(); }
 	};
@@ -113,6 +117,7 @@ namespace
 	public:
 		const char* Id() const override { return "rough-streets"; }
 		const char* Name() const override { return "Rough Streets"; }
+		const char* Summary() const override { return "The streets are named after Houston's rougher neighborhoods."; }
 		std::vector<RuleSlot> Claims() const override { return { rsPROPERTY_NAMES }; }
 		void OnBoardSetup(Board& board) override
 		{
@@ -153,6 +158,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-chance"; }
 		const char* Name() const override { return "No Chance"; }
+		const char* Summary() const override { return "Chance squares become vacant lots."; }
 		std::vector<RuleSlot> Claims() const override { return { rsCHANCE_SQUARES }; }
 		void OnBoardSetup(Board& board) override { ReplaceSquares(board, sCHANCE, sVACANT_LOT); }
 	};
@@ -162,6 +168,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-community-chest"; }
 		const char* Name() const override { return "No Community Chest"; }
+		const char* Summary() const override { return "Community Chest squares become vacant lots."; }
 		std::vector<RuleSlot> Claims() const override { return { rsCHEST_SQUARES }; }
 		void OnBoardSetup(Board& board) override { ReplaceSquares(board, sCOMMUNITY_CHEST, sVACANT_LOT); }
 	};
@@ -172,6 +179,7 @@ namespace
 	public:
 		const char* Id() const override { return "extra-gos"; }
 		const char* Name() const override { return "Extra Go's"; }
+		const char* Summary() const override { return "Chance and Community Chest squares become Go squares, and all of them pay."; }
 		std::vector<RuleSlot> Claims() const override { return { rsCHANCE_SQUARES, rsCHEST_SQUARES }; }
 		void OnBoardSetup(Board& board) override
 		{
@@ -186,6 +194,7 @@ namespace
 	public:
 		const char* Id() const override { return "communism"; }
 		const char* Name() const override { return "Communism"; }
+		const char* Summary() const override { return "Chance and Community Chest squares send you to jail."; }
 		std::vector<std::string> Conflicts() const override { return { "free-parking-money" }; }
 		std::vector<RuleSlot> Claims() const override { return { rsCHANCE_SQUARES, rsCHEST_SQUARES }; }
 		void OnBoardSetup(Board& board) override
@@ -203,6 +212,7 @@ namespace
 	public:
 		const char* Id() const override { return "pioneer"; }
 		const char* Name() const override { return "Pioneer"; }
+		const char* Summary() const override { return "An unowned property you land on is yours, free."; }
 		std::vector<RuleSlot> Claims() const override { return { rsUNOWNED_LANDING }; }
 		void Install(Rules& rules) const override { rules.unownedLanding = Rules::FREE; }
 	};
@@ -214,6 +224,7 @@ namespace
 	public:
 		const char* Id() const override { return "compelled-purchase"; }
 		const char* Name() const override { return "Compelled Purchase"; }
+		const char* Summary() const override { return "You must buy an unowned property you land on if you have the money."; }
 		std::vector<RuleSlot> Claims() const override { return { rsUNOWNED_LANDING }; }
 		void Install(Rules& rules) const override { rules.unownedLanding = Rules::MUST_BUY; }
 	};
@@ -224,6 +235,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-monopoly"; }
 		const char* Name() const override { return "No Monopoly"; }
+		const char* Summary() const override { return "Build on a street without owning the rest of its color."; }
 		void OnBoardSetup(Board& board) override { board.needWholeSet = false; }
 	};
 
@@ -233,6 +245,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-mortgage"; }
 		const char* Name() const override { return "No Mortgage"; }
+		const char* Summary() const override { return "Properties can't be mortgaged."; }
 		void OnBoardSetup(Board& board) override { board.mortgages = false; }
 	};
 
@@ -244,6 +257,7 @@ namespace
 	public:
 		const char* Id() const override { return "tradeskys"; }
 		const char* Name() const override { return "Tradeskys"; }
+		const char* Summary() const override { return "Swap a property of your own for the one you landed on, instead of paying rent."; }
 		std::vector<RuleSlot> Claims() const override { return { rsRENT }; }
 		void Install(Rules& rules) const override { rules.rentSwap = true; }
 	};
@@ -256,6 +270,7 @@ namespace
 	public:
 		const char* Id() const override { return "crazy-cards"; }
 		const char* Name() const override { return "Crazy Cards"; }
+		const char* Summary() const override { return "Adds five more cards to Chance."; }
 		// Every setting's Install runs when it's switched on, in registry order, so Tradeskys (earlier) has
 		// already set rentSwap if it's on.
 		void Install(Rules& rules) const override { tradeskyCard = !rules.rentSwap; }
@@ -286,6 +301,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-auction"; }
 		const char* Name() const override { return "No Auction"; }
+		const char* Summary() const override { return "A property someone passes on stays unowned."; }
 		std::vector<RuleSlot> Claims() const override { return { rsAUCTION }; }
 		void Install(Rules& rules) const override { rules.auctions = false; }
 	};
@@ -297,6 +313,7 @@ namespace
 	public:
 		const char* Id() const override { return "forced-upgrade"; }
 		const char* Name() const override { return "Forced Upgrade"; }
+		const char* Summary() const override { return "Anyone who can afford to build must."; }
 		void OnBeginTurn(Server& server, uint8_t) override { BuildAll(server); }
 		void OnPropertiesChanged(Server& server) override { BuildAll(server); }
 	private:
@@ -327,6 +344,7 @@ namespace
 	public:
 		const char* Id() const override { return "warden"; }
 		const char* Name() const override { return "Warden"; }
+		const char* Summary() const override { return "The Jail can be bought. Its owner collects the jail fines and is never locked up."; }
 		std::vector<std::string> Conflicts() const override { return { "communism" }; }
 		std::vector<RuleSlot> Claims() const override { return { rsJAIL_FINE, rsSENT_TO_JAIL }; }
 		void Install(Rules& rules) const override
@@ -372,6 +390,7 @@ namespace
 	public:
 		const char* Id() const override { return "free-parking-money"; }
 		const char* Name() const override { return "Free Parking Money"; }
+		const char* Summary() const override { return "Taxes, fines and card payments go to whoever lands on Free Parking."; }
 		void OnPayBank(Server& server, uint8_t, int32_t amount, uint8_t) override
 		{
 			server.SetFreeParkingPot(server.game.board.FreeParkingMoney + amount);
@@ -394,6 +413,7 @@ namespace
 	public:
 		const char* Id() const override { return "inheritance"; }
 		const char* Name() const override { return "Inheritance"; }
+		const char* Summary() const override { return "A player bankrupted by another player leaves them everything."; }
 		std::vector<RuleSlot> Claims() const override { return { rsESTATE }; }
 		void Install(Rules& rules) const override
 		{
@@ -407,6 +427,7 @@ namespace
 	public:
 		const char* Id() const override { return "no-jail-collection"; }
 		const char* Name() const override { return "No Collection in Jail"; }
+		const char* Summary() const override { return "Owners in jail collect no rent."; }
 		std::vector<RuleSlot> Claims() const override { return { rsRENT_COLLECTION }; }
 		void Install(Rules& rules) const override
 		{
@@ -420,6 +441,7 @@ namespace
 	public:
 		const char* Id() const override { return "lucky-break"; }
 		const char* Name() const override { return "Lucky Break"; }
+		const char* Summary() const override { return "Roll doubles out of jail, then doubles again, and collect $100."; }
 		std::vector<std::string> Conflicts() const override { return { "no-doubles" }; }
 		void OnBeginTurn(Server&, uint8_t seat) override { escaped[seat] = false; }
 		// Called before the server acts on the roll, so a jailed player is still in jail here.
@@ -511,6 +533,14 @@ std::vector<std::string> Settings::KnownIds()
 	for (const auto& s : MakeRegistry())
 		ids.push_back(s->Id());
 	return ids;
+}
+
+std::vector<std::pair<std::string, std::string>> Settings::Summaries()
+{
+	std::vector<std::pair<std::string, std::string>> list;
+	for (const auto& s : MakeRegistry())
+		list.push_back({ s->Id(), s->Summary() });
+	return list;
 }
 
 bool Settings::Known(const std::string& id)
